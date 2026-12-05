@@ -1,5 +1,15 @@
 # Human Movement and Coordination Analysis
 
+![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![Streamlit 1.60](https://img.shields.io/badge/Streamlit-1.60-FF4B4B?logo=streamlit&logoColor=white)
+![MediaPipe 0.10.21](https://img.shields.io/badge/MediaPipe-0.10.21-0097A7)
+![scikit-learn 1.6.1](https://img.shields.io/badge/scikit--learn-1.6.1-F7931E?logo=scikitlearn&logoColor=white)
+![Status: research demonstrator](https://img.shields.io/badge/status-research%20demonstrator-0e1a30)
+
+![Overview page of the interactive research platform](reports/overview_redesign/overview_hero.png)
+
+*The Overview page of the interactive Streamlit platform (section 13). The figure is the generic 3D model from the Visual Simulation, not a participant. Full-page screenshots are in [`reports/overview_redesign/`](reports/overview_redesign/).*
+
 ## 1. Project Overview
 
 Human Movement and Coordination Analysis is a computer vision and machine learning research project that investigates human arm movement patterns using video-based pose estimation and time-series analysis.
