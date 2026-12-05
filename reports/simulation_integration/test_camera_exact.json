@@ -1,0 +1,66 @@
+{
+ "table": [
+  {
+   "commanded": 30,
+   "yaw_0": 30,
+   "overlays_on_joints": true,
+   "rotation_unchanged": true,
+   "yaw_15": 29.55,
+   "yaw_30": 27.18,
+   "yaw_45": 22.98,
+   "yaw_60": 17.12
+  },
+  {
+   "commanded": 60,
+   "yaw_0": 60,
+   "overlays_on_joints": true,
+   "rotation_unchanged": true,
+   "yaw_15": 59.22,
+   "yaw_30": 55.73,
+   "yaw_45": 49,
+   "yaw_60": 38.11
+  },
+  {
+   "commanded": 90,
+   "yaw_0": 90,
+   "overlays_on_joints": true,
+   "rotation_unchanged": true,
+   "yaw_15": 89.87,
+   "yaw_30": 88.52,
+   "yaw_45": 85.54,
+   "yaw_60": 79.63
+  },
+  {
+   "commanded": 120,
+   "yaw_0": 120,
+   "overlays_on_joints": true,
+   "rotation_unchanged": true,
+   "yaw_15": 120.85,
+   "yaw_30": 122.81,
+   "yaw_45": 126.7,
+   "yaw_60": 134.6
+  },
+  {
+   "commanded": 150,
+   "yaw_0": 150,
+   "overlays_on_joints": true,
+   "rotation_unchanged": true,
+   "yaw_15": 151.07,
+   "yaw_30": 153.63,
+   "yaw_45": 157.87,
+   "yaw_60": 164.02
+  }
+ ],
+ "zoom": {
+  "zoom_before": 1,
+  "zoom_after": 1.36,
+  "projected_before": 85.5362,
+  "projected_after": 85.5362,
+  "overlays_on_joints": true,
+  "readouts": [
+   "90.0\u00b0",
+   "85.5\u00b0",
+   "45\u00b0"
+  ]
+ }
+}

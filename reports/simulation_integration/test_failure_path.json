@@ -1,0 +1,10 @@
+{
+ "ok": false,
+ "error": "Error: THREE.WebGLRenderer: Error creating WebGL context.",
+ "message": [
+  "The 3D model could not be displayed The 3D simulation needs WebGL and the bundled model to display. No substitute figure is shown. Try a current version of Chrome, Edge or Firefox with hardware acceleration enabled, then reload the page. Error: THREE.WebGLRenderer: Error creating WebGL context."
+ ],
+ "canvases": 0,
+ "svg_or_figures": 0,
+ "controls_disabled": true
+}

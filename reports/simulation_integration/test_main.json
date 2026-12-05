@@ -1,0 +1,213 @@
+{
+ "slider": [
+  {
+   "set": 10,
+   "theta": 10,
+   "front": 9.999998,
+   "projected": 10,
+   "readout": "10.0\u00b0",
+   "projReadout": "10.0\u00b0",
+   "phase": "Manual position"
+  },
+  {
+   "set": 15,
+   "theta": 15,
+   "front": 14.999999,
+   "projected": 15,
+   "readout": "15.0\u00b0",
+   "projReadout": "15.0\u00b0",
+   "phase": "Manual position"
+  },
+  {
+   "set": 20,
+   "theta": 20,
+   "front": 19.999999,
+   "projected": 20,
+   "readout": "20.0\u00b0",
+   "projReadout": "20.0\u00b0",
+   "phase": "Manual position"
+  },
+  {
+   "set": 25,
+   "theta": 25,
+   "front": 24.999999,
+   "projected": 25,
+   "readout": "25.0\u00b0",
+   "projReadout": "25.0\u00b0",
+   "phase": "Manual position"
+  },
+  {
+   "set": 60,
+   "theta": 60,
+   "front": 60,
+   "projected": 60,
+   "readout": "60.0\u00b0",
+   "projReadout": "60.0\u00b0",
+   "phase": "Manual position"
+  },
+  {
+   "set": 90,
+   "theta": 90,
+   "front": 89.999999,
+   "projected": 90,
+   "readout": "90.0\u00b0",
+   "projReadout": "90.0\u00b0",
+   "phase": "Manual position"
+  },
+  {
+   "set": 120,
+   "theta": 120,
+   "front": 119.999997,
+   "projected": 120,
+   "readout": "120.0\u00b0",
+   "projReadout": "120.0\u00b0",
+   "phase": "Manual position"
+  },
+  {
+   "set": 150,
+   "theta": 150,
+   "front": 149.999997,
+   "projected": 150,
+   "readout": "150.0\u00b0",
+   "projReadout": "150.0\u00b0",
+   "phase": "Manual position"
+  }
+ ],
+ "presets": [
+  [
+   "10\u00b0",
+   "10.0\u00b0"
+  ],
+  [
+   "15\u00b0",
+   "15.0\u00b0"
+  ],
+  [
+   "20\u00b0",
+   "20.0\u00b0"
+  ],
+  [
+   "25\u00b0",
+   "25.0\u00b0"
+  ],
+  [
+   "60\u00b0",
+   "60.0\u00b0"
+  ],
+  [
+   "90\u00b0",
+   "90.0\u00b0"
+  ],
+  [
+   "120\u00b0",
+   "120.0\u00b0"
+  ],
+  [
+   "150\u00b0",
+   "150.0\u00b0"
+  ]
+ ],
+ "smooth": {
+  "steps": 281,
+  "max_front_angle_error_deg": 3.344192265331003e-06,
+  "shoulder_max_step_mm": 0.374,
+  "elbow_max_step_mm": 2.52,
+  "shoulder_largest_change_between_steps_mm": 0.0059,
+  "at": 150,
+  "clavicle_at": [
+   [
+    25,
+    0
+   ],
+   [
+    30,
+    0.11
+   ],
+   [
+    60,
+    4.59
+   ],
+   [
+    90,
+    12.72
+   ],
+   [
+    120,
+    20.52
+   ],
+   [
+    150,
+    24
+   ]
+  ]
+ },
+ "playback": {
+  "after1s": {
+   "playing": true,
+   "time": 0.97,
+   "button": "\u275a\u275a Pause",
+   "theta": 64.74
+  },
+  "paused": {
+   "playing": false,
+   "time_unchanged": true,
+   "theta_unchanged": true,
+   "button": "\u25b6 Play"
+  },
+  "sync": {
+   "time": 0.9665,
+   "theta": 64.73863676001837,
+   "pattern_value_at_time": 64.73863676001837,
+   "readout": "64.7\u00b0",
+   "slider": 65,
+   "front": 64.738637
+  },
+  "reset": {
+   "time": 0,
+   "theta": 15,
+   "playing": false,
+   "phase": "Starting position"
+  },
+  "speed2_after1s": 2.07,
+  "speed05_after1s": 0.5,
+  "end": {
+   "playing": false,
+   "time": 4,
+   "theta": 15,
+   "phase": "Back at the start",
+   "button": "\u25b6 Play"
+  }
+ },
+ "patterns": [
+  {
+   "kind": "smooth",
+   "table_matches_recomputed": true,
+   "animation_vs_graph_max_diff": 0,
+   "samples": 121,
+   "min": 15,
+   "max": 120,
+   "table": "119.86\u00b0 | 15.12\u00b0 | 4.00 s | 2.00 s | 2.00 s | 52.37 \u00b0/s | 52.37 \u00b0/s | 79.69 \u00b0/s\u00b2",
+   "state_kind": "smooth"
+  },
+  {
+   "kind": "fast",
+   "table_matches_recomputed": true,
+   "animation_vs_graph_max_diff": 0,
+   "samples": 115,
+   "min": 15,
+   "max": 120,
+   "table": "119.84\u00b0 | 15.06\u00b0 | 3.80 s | 1.03 s | 2.77 s | 100.99 \u00b0/s | 37.87 \u00b0/s | 111.19 \u00b0/s\u00b2",
+   "state_kind": "fast"
+  },
+  {
+   "kind": "irregular",
+   "table_matches_recomputed": true,
+   "animation_vs_graph_max_diff": 0,
+   "samples": 142,
+   "min": 15,
+   "max": 118,
+   "table": "118.00\u00b0 | 15.31\u00b0 | 4.70 s | 2.07 s | 2.63 s | 49.69 \u00b0/s | 38.98 \u00b0/s | 158.38 \u00b0/s\u00b2",
+   "state_kind": "irregular"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "before": {
+  "yaw": 30,
+  "zoom": 1.6,
+  "projected": 122.81
+ },
+ "after": {
+  "yaw": 0,
+  "zoom": 1,
+  "projected": 120,
+  "theta": 120,
+  "readouts": [
+   "120.0\u00b0",
+   "0\u00b0"
+  ]
+ }
+}

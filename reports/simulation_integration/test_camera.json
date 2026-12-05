@@ -1,0 +1,176 @@
+{
+ "front": {
+  "theta": 90,
+  "projected": 90,
+  "yaw": 0,
+  "readouts": [
+   "90.0\u00b0",
+   "90.0\u00b0",
+   "0\u00b0"
+  ],
+  "overlay_pixels": {
+   "shoulder": [
+    96,
+    165,
+    250
+   ],
+   "elbow": [
+    96,
+    165,
+    250
+   ],
+   "hip": [
+    96,
+    165,
+    250
+   ]
+  }
+ },
+ "drag": {
+  "error": null,
+  "yaw_after": 62.19,
+  "projected": 78.321,
+  "theta": 90,
+  "front_angle": 89.999999,
+  "readouts": [
+   "90.0\u00b0",
+   "78.3\u00b0",
+   "62\u00b0"
+  ],
+  "overlay_pixels": {
+   "shoulder": [
+    96,
+    165,
+    250
+   ],
+   "elbow": [
+    96,
+    165,
+    250
+   ],
+   "hip": [
+    96,
+    165,
+    250
+   ]
+  }
+ },
+ "yaw45": {
+  "yaw": 53.95,
+  "projected": 82.536,
+  "theta": 90,
+  "front_angle": 89.999999,
+  "readouts": [
+   "90.0\u00b0",
+   "82.5\u00b0",
+   "54\u00b0"
+  ],
+  "overlay_pixels": {
+   "shoulder": [
+    96,
+    165,
+    250
+   ],
+   "elbow": [
+    96,
+    165,
+    250
+   ],
+   "hip": [
+    96,
+    165,
+    250
+   ]
+  }
+ },
+ "zoom": {
+  "zoom_before": 1,
+  "zoom_after": 1.279,
+  "projected": 77.907,
+  "overlay_pixels": {
+   "shoulder": [
+    96,
+    165,
+    250
+   ],
+   "elbow": [
+    96,
+    165,
+    250
+   ],
+   "hip": [
+    96,
+    165,
+    250
+   ]
+  }
+ },
+ "rotated_angles": [
+  {
+   "theta": 10,
+   "projected": 6.22,
+   "front": 10,
+   "overlay_pixels": {
+    "shoulder": [
+     96,
+     165,
+     250
+    ],
+    "elbow": [
+     96,
+     165,
+     250
+    ],
+    "hip": [
+     96,
+     165,
+     250
+    ]
+   }
+  },
+  {
+   "theta": 60,
+   "projected": 33.86,
+   "front": 60,
+   "overlay_pixels": {
+    "shoulder": [
+     96,
+     165,
+     250
+    ],
+    "elbow": [
+     96,
+     165,
+     250
+    ],
+    "hip": [
+     96,
+     165,
+     250
+    ]
+   }
+  },
+  {
+   "theta": 150,
+   "projected": 166.61,
+   "front": 150,
+   "overlay_pixels": {
+    "shoulder": [
+     96,
+     165,
+     250
+    ],
+    "elbow": [
+     96,
+     165,
+     250
+    ],
+    "hip": [
+     96,
+     165,
+     250
+    ]
+   }
+  }
+ ]
+}

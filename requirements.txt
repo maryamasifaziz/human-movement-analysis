@@ -1,0 +1,15 @@
+mediapipe==0.10.21
+opencv-python==4.11.0.86
+numpy==1.26.4
+pandas==2.2.3
+matplotlib==3.10.1
+scikit-learn==1.6.1
+jupyter==1.1.1
+
+# Interactive research platform (app/)
+# streamlit is pinned to 1.60.0: newer releases need protobuf>=5,
+# which conflicts with mediapipe 0.10.21 (protobuf<5).
+streamlit==1.60.0
+plotly==7.1.0
+imageio-ffmpeg==0.8.1
+protobuf>=4.25.3,<5

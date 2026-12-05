@@ -1,0 +1,10 @@
+JS: {"id":3,"result":{"result":{"type":"object","value":{}},"exceptionDetails":{"exceptionId":1,"text":"Uncaught (in promise) TypeError: Cannot read properties of null (reading 'click')","lineNumber":0,"columnNumber":0,"exception":{"type":"object","subtype":"error","className":"TypeError","description":"TypeError: Cannot read properties of null (reading 'click')n    at <anonymous>:5:95n    at <anonymous>:6:305","objectId":"1676278931725735848.2.1"}}}}
+{"clicked":".st-key-ov_cta_secondary a","path":"/visual_simulation","title":"Visual Simulation","exceptions":0,"sameDocument":true}
+{"clicked":"CARD:movement_explorer","path":"/movement_explorer","title":"Movement Explorer","exceptions":0,"sameDocument":true}
+{"clicked":"CARD:feature_analysis","path":"/feature_analysis","title":"Feature Analysis","exceptions":0,"sameDocument":true}
+{"clicked":"CARD:model_laboratory","path":"/model_laboratory","title":"Model Laboratory","exceptions":0,"sameDocument":true}
+{"clicked":"CARD:participant_analysis","path":"/participant_analysis","title":"Participant Analysis","exceptions":0,"sameDocument":true}
+{"clicked":"CARD:research_insights","path":"/research_insights","title":"Research Insights","exceptions":0,"sameDocument":true}
+{"clicked":"CARD:visual_simulation","path":"/visual_simulation","title":"Visual Simulation","exceptions":0,"sameDocument":true}
+{"clicked":"LAST","path":"/about","title":"About the Research","exceptions":0,"sameDocument":true}
+{"clicked":".st-key-ov_cta_primary a","path":"/movement_explorer","title":"Movement Explorer","exceptions":0}

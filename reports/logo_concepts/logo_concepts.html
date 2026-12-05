@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo concepts — Human Movement Analysis</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 32px 48px; background: #081120; color: #e6ebf5;
+         font-family: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1 { font-size: 24px; margin: 0 0 4px; font-weight: 650; letter-spacing: -0.01em; }
+  .lead { color: #8fa0bd; margin: 0 0 22px; max-width: 80ch; font-size: 15px; line-height: 1.5; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); }
+  .card { background: #0e1a30; border: 1px solid #1c2c4a; border-radius: 14px; padding: 18px 20px 20px; }
+  .card.pick { border-color: #2dd4bf; }
+  .card h2 { margin: 0; font-size: 17px; font-weight: 650; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .card h2 small { font-weight: 500; font-size: 12.5px; color: #8fa0bd; }
+  .tag { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #2dd4bf;
+         border: 1px solid rgba(45,212,191,.45); border-radius: 999px; padding: 2px 9px; font-weight: 600; }
+  .note { color: #8fa0bd; font-size: 13.5px; margin: 6px 0 14px; line-height: 1.45; min-height: 39px; }
+  .label { font-size: 10.5px; color: #8fa0bd; letter-spacing: .08em; text-transform: uppercase; margin: 14px 0 6px; }
+  .row { display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap; }
+
+  /* colour roles: p = accent, s = main ink, m = muted */
+  .dark  { --p: #2dd4bf; --s: #e6ebf5; --m: #5f7396; --tile: #0e1a30; --edge: #1c2c4a; }
+  .light { --p: #0e9384; --s: #10233f; --m: #9aa7bd; --tile: #ffffff; --edge: #d8dee9; }
+  /* No ancestor selectors here: the marks are instantiated with <use>, and
+     only rules that match the drawn element on its own reach those copies. */
+  .p  { stroke: var(--p); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .s  { stroke: var(--s); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .m  { stroke: var(--m); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .pf { fill: var(--p); } .sf { fill: var(--s); } .mf { fill: var(--m); } .tf { fill: var(--tile); }
+  .cut { stroke: var(--tile); fill: none; stroke-linecap: round; }
+
+  .stand { flex: 1 1 150px; height: 150px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .stand.dark { background: #081120; border: 1px solid #1c2c4a; --tile: #081120; }
+  .stand.light { background: #f4f6fa; border: 1px solid #d8dee9; --tile: #f4f6fa; }
+  .stand svg { width: 104px; height: 104px; }
+
+  /* header mock: same structure and sizes as the real sidebar brand block */
+  .header { flex: 1 1 250px; display: flex; gap: 11px; align-items: center; padding: 14px 14px; border-radius: 12px; }
+  .header.dark { background: #0a1426; border: 1px solid #1c2c4a; }
+  .header.light { background: #ffffff; border: 1px solid #d8dee9; }
+  .tile { width: 34px; height: 34px; border-radius: 9px; background: var(--tile); border: 1px solid var(--edge);
+          display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .tile svg { width: 26px; height: 26px; }
+  .header b { display: block; font-size: 15.7px; line-height: 1.2; font-weight: 650; }
+  .header span { display: block; font-size: 11.2px; line-height: 1.25; margin-top: 2px; }
+  .header.dark b { color: #e6ebf5; } .header.dark span { color: #8fa0bd; }
+  .header.light b { color: #10233f; } .header.light span { color: #5b6b85; }
+
+  /* favicon mock */
+  .fav { flex: 1 1 200px; border-radius: 12px; padding: 10px 12px; display: flex; gap: 14px; align-items: center; }
+  .fav.dark { background: #1b1f27; border: 1px solid #2b313c; }
+  .fav.light { background: #dee3ea; border: 1px solid #c9d0db; }
+  .tab { display: flex; gap: 7px; align-items: center; border-radius: 8px 8px 0 0; padding: 7px 12px 7px 9px; font-size: 12px;
+         min-width: 0; white-space: nowrap; }
+  .fav.dark .tab { background: #2c323d; color: #dfe4ec; } .fav.light .tab { background: #ffffff; color: #1f2937; }
+  .ico { border-radius: 22%; background: var(--tile); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .ico svg { width: 82%; height: 82%; }
+  .i16 { width: 16px; height: 16px; } .i32 { width: 32px; height: 32px; } .i48 { width: 48px; height: 48px; }
+  .sizes { display: flex; gap: 9px; align-items: flex-end; margin-left: auto; }
+  .sizes figure { margin: 0; text-align: center; font-size: 9.5px; color: #8b93a3; }
+  .fav.light .sizes figure { color: #5b6b85; }
+  .current { margin-top: 22px; }
+  .current .card { max-width: 720px; }
+  footer { color: #8fa0bd; font-size: 13px; margin-top: 22px; line-height: 1.5; max-width: 90ch; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ the marks -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- A: abstract arm and joint movement -->
+    <symbol id="A" viewBox="0 0 64 64">
+      <line class="m" x1="18" y1="34" x2="18" y2="58" stroke-width="5"/>
+      <path class="p" d="M23 57.5 A24 24 0 0 0 41.5 29" stroke-width="3.2"/>
+      <polyline class="s" points="18,34 36,23 54,12" stroke-width="6"/>
+      <circle class="tf" cx="36" cy="23" r="5.3"/><circle class="pf" cx="36" cy="23" r="3.7"/>
+      <circle class="tf" cx="18" cy="34" r="6.9"/><circle class="pf" cx="18" cy="34" r="5.2"/>
+    </symbol>
+
+    <!-- B: human movement trajectory -->
+    <symbol id="B" viewBox="0 0 64 64">
+      <path class="m" d="M16 56 C32 56 50 49 58 30" stroke-width="3.2"/>
+      <path class="s" d="M8 42 C19 42 35 34 43 12" stroke-width="3.2" opacity=".8"/>
+      <path class="p" d="M9 51 C24 51 45 42 54 14" stroke-width="4.6"/>
+      <circle class="tf" cx="9" cy="51" r="5.4"/><circle class="pf" cx="9" cy="51" r="3.4"/>
+      <circle class="tf" cx="35.5" cy="40.2" r="5.4"/><circle class="sf" cx="35.5" cy="40.2" r="3.2"/>
+      <circle class="tf" cx="54" cy="14" r="7"/><circle class="pf" cx="54" cy="14" r="4.8"/>
+    </symbol>
+
+    <!-- C: biomechanics joint network -->
+    <symbol id="C" viewBox="0 0 64 64">
+      <polygon class="m" points="23,25 43,25 39,52 27,52" stroke-width="2.6"/>
+      <polyline class="m" points="43,25 52,37 53,50" stroke-width="2.6"/>
+      <polyline class="p" points="23,25 13,16 8,5.5" stroke-width="3.6"/>
+      <g class="sf"><circle cx="43" cy="25" r="3.5"/><circle cx="39" cy="52" r="3.5"/><circle cx="27" cy="52" r="3.5"/>
+        <circle cx="52" cy="37" r="3"/><circle cx="53" cy="50" r="3"/></g>
+      <circle class="tf" cx="23" cy="25" r="6.4"/><circle class="pf" cx="23" cy="25" r="4.4"/>
+      <circle class="tf" cx="13" cy="16" r="5.4"/><circle class="pf" cx="13" cy="16" r="3.6"/>
+      <circle class="pf" cx="8" cy="5.5" r="3"/>
+    </symbol>
+
+    <!-- D: HMA monogram -->
+    <symbol id="D" viewBox="0 0 64 64">
+      <path class="p" d="M9 15 Q31 2 54 13" stroke-width="3"/>
+      <circle class="pf" cx="54" cy="13" r="3.6"/>
+      <path class="s" d="M8 52 V25 M20 52 V25 M8 38.5 H20" stroke-width="5.2"/>
+      <path class="s" d="M27 52 V25 L34.5 39 L42 25 V52" stroke-width="5.2"/>
+      <path class="s" d="M47 52 L53.5 25 L60 52" stroke-width="5.2"/>
+      <circle class="pf" cx="53.5" cy="42.5" r="3.3"/>
+    </symbol>
+
+    <!-- E: movement analysis waveform -->
+    <symbol id="E" viewBox="0 0 64 64">
+      <path class="m" d="M9 9 V54 H58" stroke-width="2.8"/>
+      <line class="m" x1="33" y1="24" x2="33" y2="54" stroke-width="2" stroke-dasharray="1 5"/>
+      <path class="p" d="M9 46 C20 46 23 16 33 16 S46 46 57 46" stroke-width="4.6"/>
+      <circle class="tf" cx="20.4" cy="33" r="4.6"/><circle class="sf" cx="20.4" cy="33" r="2.8"/>
+      <circle class="tf" cx="45.6" cy="33" r="4.6"/><circle class="sf" cx="45.6" cy="33" r="2.8"/>
+      <circle class="tf" cx="33" cy="16" r="7"/><circle class="pf" cx="33" cy="16" r="4.8"/>
+    </symbol>
+
+    <!-- F: anatomical silhouette -->
+    <symbol id="F" viewBox="0 0 64 64">
+      <path class="sf" d="M18.5 60 C18.5 46 20.5 38.5 27 35.6 C29.6 34.4 30.6 33.4 30.6 31 H37.4 C37.4 33.4 38.4 34.4 41 35.6 C47.5 38.5 49.5 46 49.5 60 Z" opacity=".9"/>
+      <ellipse class="sf" cx="34" cy="20.5" rx="7.6" ry="9.2" opacity=".9"/>
+      <path class="p" d="M25 40 L8.5 24.5" stroke-width="7.4"/>
+    </symbol>
+
+    <!-- G: hybrid of A and E — the arm, with its path drawn as sampled data -->
+    <symbol id="G" viewBox="0 0 64 64">
+      <line class="m" x1="18" y1="34" x2="18" y2="58" stroke-width="5"/>
+      <g class="pf">
+        <circle cx="24" cy="58.3" r="1.8"/><circle cx="32" cy="54.7" r="2.2"/>
+        <circle cx="38.2" cy="48.7" r="2.6"/><circle cx="42" cy="40.9" r="3"/>
+        <circle cx="42.9" cy="32.3" r="3.4"/>
+      </g>
+      <polyline class="s" points="18,34 36,23 54,12" stroke-width="6"/>
+      <circle class="tf" cx="36" cy="23" r="5.3"/><circle class="pf" cx="36" cy="23" r="3.7"/>
+      <circle class="tf" cx="18" cy="34" r="6.9"/><circle class="pf" cx="18" cy="34" r="5.2"/>
+    </symbol>
+
+    <!-- the logo currently in the app, for reference -->
+    <symbol id="current" viewBox="0 0 34 34">
+      <circle class="pf" cx="17" cy="8.5" r="2.6"/>
+      <path class="p" d="M17 12.5v9M17 21.5l-3.5 7M17 21.5l3.5 7M17 14.5l-8.5-4.5M17 14.5l4.5 6" stroke-width="2"/>
+      <circle class="sf" cx="8.5" cy="10" r="1.7"/>
+    </symbol>
+  </defs>
+</svg>
+
+<h1>Logo concepts for Human Movement Analysis</h1>
+<p class="lead">Six directions plus one hybrid of your two preferred ideas. Each is shown standalone on dark and
+light, in the website header at its real size, and as a browser favicon. These are proposals only: nothing in the
+application has been changed.</p>
+
+<div class="grid" id="grid"></div>
+
+<div class="current">
+  <div class="label">For reference — the logo currently in the app</div>
+  <div class="card" id="currentCard"></div>
+</div>
+
+<footer>All marks are original vector drawings made for this project. Colours are the site's existing navy, teal,
+white and muted grey; on light backgrounds the teal is darkened so it keeps enough contrast.</footer>
+
+<script>
+const CONCEPTS = [
+  ["A", "Abstract arm and joint movement", "The measurement itself: shoulder and elbow markers, the arm, a faint reference line and the arc it sweeps."],
+  ["B", "Human movement trajectory", "Three motion paths with tracking points and no body. Reads as motion capture in general."],
+  ["C", "Biomechanics joint network", "Pose-estimation landmarks: a torso frame with one raised arm picked out in teal."],
+  ["D", "HMA monogram", "The initials, with a movement arc above and a joint marker as the crossbar of the A."],
+  ["E", "Movement analysis waveform", "The angle-versus-time curve of one repetition, with its peak and sample points on axes."],
+  ["F", "Anatomical silhouette", "A head-and-shoulders silhouette with one raised arm highlighted."],
+  ["G", "Hybrid of A and E", "Your stated preference combined: the arm and joints of A, with its path drawn as growing data samples instead of a plain arc."],
+];
+const use = id => `<svg viewBox="0 0 64 64"><use href="#${id}"/></svg>`;
+const useCurrent = `<svg viewBox="0 0 34 34"><use href="#current"/></svg>`;
+
+function card(id, name, note, mark, extra = "") {
+  const header = mode => `<div class="header ${mode}"><div class="tile">${mark}</div>
+      <div><b>Human Movement Analysis</b><span>Interactive Research and Movement<br>Simulation Platform</span></div></div>`;
+  const favicon = mode => `<div class="fav ${mode}">
+      <div class="tab"><span class="ico i16">${mark}</span>Human Movement Analysis</div>
+      <div class="sizes">
+        <figure><span class="ico i16">${mark}</span><br>16</figure>
+        <figure><span class="ico i32">${mark}</span><br>32</figure>
+        <figure><span class="ico i48">${mark}</span><br>48</figure>
+      </div></div>`;
+  return `<h2>${id ? "Concept " + id + " · " : ""}${name} ${extra}</h2>
+    <p class="note">${note}</p>
+    <div class="label">Standalone</div>
+    <div class="row"><div class="stand dark">${mark}</div><div class="stand light">${mark}</div></div>
+    <div class="label">In the website header (actual size)</div>
+    <div class="row">${header("dark")}${header("light")}</div>
+    <div class="label">Browser favicon</div>
+    <div class="row">${favicon("dark")}${favicon("light")}</div>`;
+}
+
+const grid = document.getElementById("grid");
+for (const [id, name, note] of CONCEPTS) {
+  const el = document.createElement("div");
+  el.className = "card";
+  el.innerHTML = card(id, name, note, use(id), id === "G" ? '<span class="tag">Hybrid</span>' : "");
+  grid.appendChild(el);
+}
+document.getElementById("currentCard").innerHTML =
+    card("", "Current stick figure", "Shown at the same sizes for comparison.", useCurrent);
+</script>
+</body>
+</html>

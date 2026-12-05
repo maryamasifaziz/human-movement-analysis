@@ -1,0 +1,270 @@
+{
+ "exceptions": 0,
+ "herofacts": [
+  "8participants",
+  "73repetitions",
+  "6model configurations",
+  "LOPOunseen-participant testing"
+ ],
+ "big": "73",
+ "split": [
+  "43 correct \u00b7 58.9%",
+  "30 incorrect \u00b7 41.1%"
+ ],
+ "facts": [
+  "8participants",
+  "11,749frame-angle records",
+  "8movement features per repetition"
+ ],
+ "unitrows": [
+  [
+   "P1",
+   15,
+   "10 / 5"
+  ],
+  [
+   "P2",
+   8,
+   "5 / 3"
+  ],
+  [
+   "P3",
+   8,
+   "4 / 4"
+  ],
+  [
+   "P4",
+   10,
+   "6 / 4"
+  ],
+  [
+   "P5",
+   10,
+   "4 / 6"
+  ],
+  [
+   "P7",
+   6,
+   "4 / 2"
+  ],
+  [
+   "P8",
+   8,
+   "5 / 3"
+  ],
+  [
+   "P9",
+   8,
+   "5 / 3"
+  ]
+ ],
+ "dots": 73,
+ "splitWidth": "58.9%",
+ "stages": [
+  "Video input | Passes on73 repetition clips",
+  "Pose estimation | Passes onLandmarks for 11,749 frames",
+  "Arm angle calculation | Passes onOne 2D angle per frame",
+  "Movement feature extraction | Passes on8 features per repetition",
+  "Machine learning classification | Passes on6 model configurations",
+  "Participant-wise evaluation | Passes on8 folds, scored pooled and per person"
+ ],
+ "frames": [
+  "17\u00b0 0.00 s \u00b7 frame 170",
+  "69\u00b0 1.23 s \u00b7 frame 207",
+  "122\u00b0 2.90 s \u00b7 frame 257",
+  "69\u00b0 4.30 s \u00b7 frame 299"
+ ],
+ "feats": [
+  "Maximum angle122.1\u00b0",
+  "Minimum angle15.0\u00b0",
+  "Total duration6.33s",
+  "Raising duration2.90s",
+  "Lowering duration3.43s",
+  "Raising speed36.3\u00b0/s",
+  "Lowering speed31.2\u00b0/s",
+  "Mean abs. angular acceleration68.8\u00b0/s\u00b2"
+ ],
+ "metrics": [
+  "Accuracy52.1%",
+  "Balanced accuracy50.2%",
+  "F1-score59.8%",
+  "Macro balanced accuracy53.8%",
+  "Macro F1-score44.8%"
+ ],
+ "metricnote": "The white mark is 50%. Labelling every repetition \u201ccorrect\u201d would already give 58.9% accuracy, which is higher than this model's accuracy.",
+ "takes": [
+  "6 of 8participants",
+  "4 up \u00b7 4 down",
+  "50.2%balanced accuracy"
+ ],
+ "limits": [
+  "Only 8 participants",
+  "73 repetitions in total",
+  "Weak generalisation",
+  "2D angles from one camera",
+  "Not clinical validation"
+ ],
+ "charts": [],
+ "images": [
+  [
+   "",
+   771,
+   true
+  ],
+  [
+   "",
+   771,
+   true
+  ],
+  [
+   "",
+   771,
+   true
+  ],
+  [
+   "",
+   771,
+   true
+  ],
+  [
+   "3D figure raising the right ar",
+   771,
+   true
+  ],
+  [
+   "",
+   437,
+   true
+  ],
+  [
+   "",
+   437,
+   true
+  ],
+  [
+   "",
+   437,
+   true
+  ],
+  [
+   "Recorded video frame, start",
+   437,
+   true
+  ],
+  [
+   "Recorded video frame, raising",
+   437,
+   true
+  ],
+  [
+   "Recorded video frame, peak",
+   437,
+   true
+  ],
+  [
+   "Recorded video frame, lowering",
+   437,
+   true
+  ],
+  [
+   "Preview of the Movement Explor",
+   720,
+   true
+  ],
+  [
+   "Preview of the Feature Analysi",
+   720,
+   true
+  ],
+  [
+   "Preview of the Model Laborator",
+   720,
+   true
+  ],
+  [
+   "Preview of the Participant Ana",
+   720,
+   true
+  ],
+  [
+   "Preview of the Research Insigh",
+   720,
+   true
+  ],
+  [
+   "Preview of the Visual Simulati",
+   720,
+   true
+  ]
+ ],
+ "links": [
+  [
+   "play_circleExplore real movements",
+   "movement_explorer"
+  ],
+  [
+   "accessibility_newOpen 3D simulation",
+   "visual_simulation"
+  ],
+  [
+   "arrow_forwardOpen Movement Explorer",
+   "movement_explorer"
+  ],
+  [
+   "arrow_forwardOpen Feature Analysis",
+   "feature_analysis"
+  ],
+  [
+   "arrow_forwardOpen Model Laboratory",
+   "model_laboratory"
+  ],
+  [
+   "arrow_forwardOpen Participant Analysis",
+   "participant_analysis"
+  ],
+  [
+   "arrow_forwardOpen Research Insights",
+   "research_insights"
+  ],
+  [
+   "arrow_forwardOpen Visual Simulation",
+   "visual_simulation"
+  ],
+  [
+   "infoAbout the Research",
+   "about"
+  ]
+ ],
+ "cardHit": [
+  [
+   "st-key-ov_nav_movement_explorer",
+   "movement_explorer"
+  ],
+  [
+   "st-key-ov_nav_feature_analysis",
+   "feature_analysis"
+  ],
+  [
+   "st-key-ov_nav_model_laboratory",
+   "model_laboratory"
+  ],
+  [
+   "st-key-ov_nav_participant_analysis",
+   "participant_analysis"
+  ],
+  [
+   "st-key-ov_nav_research_insights",
+   "research_insights"
+  ],
+  [
+   "st-key-ov_nav_visual_simulation",
+   "visual_simulation"
+  ]
+ ],
+ "hscroll": false,
+ "mainScroll": [
+  1130,
+  1130,
+  6496
+ ]
+}

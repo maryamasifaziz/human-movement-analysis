@@ -1,0 +1,19 @@
+{
+ "ok": true,
+ "revision": "187",
+ "model": "simulation_human_outfit.glb",
+ "bones": 53,
+ "meshes": [
+  "Humancortu_jeans_shorts",
+  "Humantoigo_basic_tucked_t-shirt",
+  "SimulationHuman"
+ ],
+ "theta": 15,
+ "front": 14.999998539430296,
+ "proj": 14.999998539430296,
+ "raise": {
+  "r": -1,
+  "l": 1
+ },
+ "leftArm": 14.999998539430296
+}

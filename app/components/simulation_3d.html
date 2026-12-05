@@ -1,0 +1,650 @@
+<!--
+  Visual Simulation (3D) — SIMULATED content only.
+
+  Everything here is generated in the browser from a generic CC0 human model.
+  Nothing is read from, or written to, the REHAB24-6 research data.
+
+  Placeholders filled in by simulation_3d.py:
+    __MODULES__  base64 sources of the locally bundled Three.js files
+    __MODEL__    base64 of the .glb model
+    __MODEL_NAME__  which model file was embedded
+-->
+<style>
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; background: #081120; scrollbar-color: #22355a transparent; scrollbar-width: thin; }
+  body { margin: 0; background: transparent; color: #e6ebf5; font-size: 14px;
+         font-family: "Source Sans Pro", "Source Sans 3", system-ui, sans-serif; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab { background: #0a1426; color: #8fa0bd; border: 1px solid #1c2c4a;
+         border-radius: 8px; height: 34px; padding: 0 14px; cursor: pointer;
+         font: inherit; font-size: 13px; }
+  .tab.on { background: rgba(45,212,191,.12); color: #e6ebf5; border-color: #2dd4bf; }
+  .main { display: grid; gap: 12px; grid-template-columns: minmax(0,1.55fr) minmax(280px,1fr); }
+  .lower { display: grid; gap: 12px; grid-template-columns: minmax(0,1.55fr) minmax(280px,1fr);
+           margin-top: 12px; }
+  .pair { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 860px) { .main, .lower, .pair { grid-template-columns: 1fr; } }
+  .panel { background: #0e1a30; border: 1px solid #1c2c4a; border-radius: 12px;
+           padding: 12px 14px; min-width: 0; }
+  .panel h4 { margin: 0 0 9px 0; font-size: 13px; font-weight: 600; display: flex;
+              justify-content: space-between; align-items: center; gap: 8px; }
+  .sim { font-size: 10.5px; font-weight: 600; color: #f6c860; letter-spacing: .08em;
+         text-transform: uppercase; white-space: nowrap; }
+  .stage { position: relative; width: 100%; height: 600px; border-radius: 8px;
+           overflow: hidden; background: #0a1426; touch-action: none; }
+  .pair .stage { height: 400px; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .stage canvas.overlay { pointer-events: none; }
+  .hint { position: absolute; left: 10px; bottom: 8px; font-size: 11.5px; color: #8fa0bd;
+          background: rgba(8,17,32,.7); padding: 3px 8px; border-radius: 6px; pointer-events: none; }
+  .failure { position: absolute; inset: 0; display: flex; align-items: center;
+             justify-content: center; padding: 28px; text-align: center; }
+  .failure div { max-width: 46ch; }
+  .failure b { display: block; font-size: 16px; margin-bottom: 8px; }
+  .failure p { color: #8fa0bd; margin: 0 0 6px; line-height: 1.5; }
+  .failure code { color: #c8d3e6; font-size: 12px; }
+  .lbl { font-size: 10.5px; color: #8fa0bd; letter-spacing: .08em;
+         text-transform: uppercase; display: block; margin: 13px 0 5px; }
+  .lbl:first-of-type { margin-top: 0; }
+  .big { font-size: 42px; font-weight: 650; color: #60a5fa; line-height: 1;
+         font-variant-numeric: tabular-nums; }
+  .cells { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .cell { background: #0a1426; border: 1px solid #1c2c4a; border-radius: 10px; padding: 8px 10px; }
+  .cell span { display: block; font-size: 10.5px; color: #8fa0bd; letter-spacing: .06em;
+               text-transform: uppercase; }
+  .cell b { font-size: 16px; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: #2dd4bf; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; }
+  button.b, select { background: #0a1426; color: #e6ebf5; border: 1px solid #1c2c4a;
+           border-radius: 8px; height: 32px; padding: 0 10px; font: inherit;
+           font-size: 13px; cursor: pointer; }
+  button.b:hover, select:hover { border-color: #2dd4bf; }
+  button.b.primary { background: #2dd4bf; color: #04121a; border-color: #2dd4bf;
+                     font-weight: 700; min-width: 86px; }
+  button:focus-visible, select:focus-visible, input:focus-visible {
+           outline: 2px solid #2dd4bf; outline-offset: 2px; }
+  button:disabled, input:disabled, select:disabled { opacity: .45; cursor: not-allowed; }
+  .radio { display: block; padding: 7px 9px; border: 1px solid #1c2c4a; border-radius: 8px;
+           margin-bottom: 6px; cursor: pointer; font-size: 13px; }
+  .radio:has(input:checked) { border-color: #2dd4bf; background: rgba(45,212,191,.08); }
+  .radio small { display: block; color: #8fa0bd; margin-left: 22px; font-size: 12px; }
+  .radio input { accent-color: #2dd4bf; margin-right: 6px; }
+  .chartbox { width: 100%; height: 230px; }
+  .chartbox canvas { width: 100%; height: 100%; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: #8fa0bd; font-weight: 500; font-size: 10.5px;
+       letter-spacing: .08em; text-transform: uppercase; padding: 5px 6px;
+       border-bottom: 1px solid #1c2c4a; }
+  td { padding: 6px; border-bottom: 1px solid #1c2c4a; }
+  tr:last-child td { border-bottom: 0; }
+  td.v, th.v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .note { color: #8fa0bd; font-size: 12px; line-height: 1.5; margin-top: 8px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+</style>
+
+<div class="tabs" role="tablist">
+  <button class="tab on" data-tab="one">Interactive simulation</button>
+  <button class="tab" data-tab="two">Compare two movements</button>
+</div>
+
+<!-- ================================================================ TAB 1 -->
+<div id="one">
+  <div class="main">
+    <div class="panel">
+      <h4>Simulated arm abduction <span class="sim">Simulated · hypothetical</span></h4>
+      <div class="stage" id="stage1">
+        <div class="hint">Drag to rotate the view · scroll to zoom</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <span class="lbl">Simulated frontal-plane rotation</span>
+      <div class="big" id="theta">–</div>
+      <div class="cells">
+        <div class="cell"><span>Projected 2D angle, this view</span><b id="proj">–</b></div>
+        <div class="cell"><span>Camera turned by</span><b id="yaw">–</b></div>
+        <div class="cell" style="grid-column:1/-1"><span>Phase</span><b id="phase">–</b></div>
+      </div>
+
+      <span class="lbl">Set the angle (10° to 150°)</span>
+      <input type="range" id="manual" min="10" max="150" step="1" value="15" aria-label="Simulated angle">
+      <div class="row" id="presets" style="margin-top:6px"></div>
+
+      <span class="lbl">Play a complete repetition</span>
+      <div class="row">
+        <button class="b primary" id="play">▶ Play</button>
+        <button class="b" id="reset">Reset</button>
+        <select id="speed" aria-label="Playback speed">
+          <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+          <option value="1" selected>1.0×</option><option value="2">2.0×</option>
+        </select>
+        <button class="b" id="front">Front view</button>
+      </div>
+
+      <span class="lbl">Movement pattern (hypothetical)</span>
+      <label class="radio"><input type="radio" name="pat" value="smooth" checked>Smooth and controlled
+        <small>Even raising and lowering</small></label>
+      <label class="radio"><input type="radio" name="pat" value="fast">Faster raising, slower lowering
+        <small>Quick lift, gradual return</small></label>
+      <label class="radio"><input type="radio" name="pat" value="irregular">Irregular
+        <small>Pauses and changes in speed</small></label>
+    </div>
+  </div>
+
+  <div class="lower">
+    <div class="panel">
+      <h4>Simulated angle over time <span class="sim">Simulated</span></h4>
+      <div class="chartbox"><canvas id="chart1"></canvas></div>
+    </div>
+    <div class="panel">
+      <h4>Features of this simulated movement <span class="sim">Simulated</span></h4>
+      <table id="feat1"></table>
+      <div class="note" id="note1"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ TAB 2 -->
+<div id="two" style="display:none">
+  <div class="pair">
+    <div class="panel">
+      <h4><span><i class="sw" style="background:#3b82f6"></i>Movement A</span>
+          <span class="sim">Simulated</span></h4>
+      <div class="stage" id="stageA"></div>
+      <span class="lbl">Pattern</span>
+      <select id="patA"><option value="smooth">Smooth and controlled</option>
+        <option value="fast">Faster raising, slower lowering</option>
+        <option value="irregular">Irregular</option></select>
+    </div>
+    <div class="panel">
+      <h4><span><i class="sw" style="background:#d97706"></i>Movement B</span>
+          <span class="sim">Simulated</span></h4>
+      <div class="stage" id="stageB"></div>
+      <span class="lbl">Pattern</span>
+      <select id="patB"><option value="smooth">Smooth and controlled</option>
+        <option value="fast" selected>Faster raising, slower lowering</option>
+        <option value="irregular">Irregular</option></select>
+    </div>
+  </div>
+  <div class="row" style="margin:12px 0">
+    <button class="b primary" id="play2">▶ Play both</button>
+    <button class="b" id="reset2">Reset</button>
+  </div>
+  <div class="lower" style="margin-top:0">
+    <div class="panel">
+      <h4>Simulated angle over time <span class="sim">Simulated</span></h4>
+      <div class="chartbox"><canvas id="chart2"></canvas></div>
+    </div>
+    <div class="panel">
+      <h4>Features side by side <span class="sim">Simulated</span></h4>
+      <table id="feat2"></table>
+      <div class="note">Two movements can reach the same height and still differ in
+        timing and speed, which is why the project describes each repetition with
+        several features.</div>
+    </div>
+  </div>
+</div>
+
+<script id="modules" type="application/json">__MODULES__</script>
+<script id="model" type="application/octet-stream">__MODEL__</script>
+
+<script type="module">
+const FPS = 30, MIN = 10, MAX = 150;
+const COLOR_A = '#3b82f6', COLOR_B = '#d97706', ARM = '#60a5fa';
+const status = { ok: false, model: '__MODEL_NAME__', externalRequests: 0 };
+window.__sim3d = status;
+
+/* ------------------------------------------------- failure message (no figure) */
+function fail(title, detail) {
+  for (const stage of document.querySelectorAll('.stage')) {
+    stage.innerHTML = `<div class="failure"><div><b>${title}</b>
+      <p>The 3D simulation needs WebGL and the bundled model to display. No substitute
+      figure is shown.</p><p>Try a current version of Chrome, Edge or Firefox with
+      hardware acceleration enabled, then reload the page.</p>
+      <p><code>${detail}</code></p></div></div>`;
+  }
+  for (const control of document.querySelectorAll('button.b, input, select')) control.disabled = true;
+  status.ok = false; status.error = detail;
+}
+
+/* --------------------------------------------- load the bundled Three.js files */
+const b64bytes = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
+let THREE, GLTFLoader, OrbitControls, modelBuffer;
+try {
+  const sources = JSON.parse(document.getElementById('modules').textContent);
+  const text = key => new TextDecoder().decode(b64bytes(sources[key]));
+  const moduleUrl = source => URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+  // The files import each other by relative path; point those imports at the
+  // in-memory copies so nothing is fetched from the network.
+  const core = moduleUrl(text('core'));
+  const three = moduleUrl(text('three').replaceAll("'./three.core.js'", `'${core}'`));
+  const useThree = source => source.replaceAll("from 'three'", `from '${three}'`);
+  const geometryUtils = moduleUrl(useThree(text('geometryUtils')));
+  const skeletonUtils = moduleUrl(useThree(text('skeletonUtils')));
+  const loader = moduleUrl(useThree(text('gltfLoader'))
+      .replace("'../utils/BufferGeometryUtils.js'", `'${geometryUtils}'`)
+      .replace("'../utils/SkeletonUtils.js'", `'${skeletonUtils}'`));
+  const orbit = moduleUrl(useThree(text('orbitControls')));
+  THREE = await import(three);
+  ({ GLTFLoader } = await import(loader));
+  ({ OrbitControls } = await import(orbit));
+  modelBuffer = b64bytes(document.getElementById('model').textContent.trim()).buffer;
+  status.revision = THREE.REVISION;
+} catch (error) {
+  fail('The 3D view could not be started', 'Three.js failed to load: ' + error);
+}
+
+/* ------------------------------------------------------------ movement patterns */
+const ease = x => (1 - Math.cos(Math.PI * Math.max(0, Math.min(1, x)))) / 2;
+const smoothstep = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+// Keyframes: [time in seconds, angle in degrees]. Hypothetical, not from data.
+const PATTERNS = {
+  smooth:    [[0, 15], [2.0, 120], [4.0, 15]],
+  fast:      [[0, 15], [1.0, 120], [3.8, 15]],
+  irregular: [[0, 15], [0.9, 70], [1.4, 70], [2.0, 118], [2.4, 118], [3.4, 80], [3.8, 80], [4.7, 15]],
+};
+function angleAt(kind, t) {
+  const keys = PATTERNS[kind];
+  if (t <= 0) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) {
+    if (t <= keys[i][0]) {
+      const [t0, a0] = keys[i - 1], [t1, a1] = keys[i];
+      return a0 + (a1 - a0) * ease((t - t0) / (t1 - t0));
+    }
+  }
+  return keys[keys.length - 1][1];
+}
+const duration = kind => PATTERNS[kind][PATTERNS[kind].length - 1][0];
+const sample = kind => Array.from({ length: Math.round(duration(kind) * FPS) + 1 }, (_, k) => angleAt(kind, k / FPS));
+
+/* ------------------------------ features: same definitions as the real pipeline */
+function smooth5(values) {
+  return values.map((_, i) => {
+    let sum = 0, count = 0;
+    for (let j = i - 2; j <= i + 2; j++) if (j >= 0 && j < values.length) { sum += values[j]; count++; }
+    return sum / count;
+  });
+}
+function gradient(values, dt) {
+  const n = values.length;
+  return values.map((_, i) => i === 0 ? (values[1] - values[0]) / dt
+      : i === n - 1 ? (values[n - 1] - values[n - 2]) / dt
+      : (values[i + 1] - values[i - 1]) / (2 * dt));
+}
+function features(values) {
+  const s = smooth5(values), n = s.length;
+  let peak = 0; s.forEach((v, i) => { if (v > s[peak]) peak = i; });
+  const raising = peak / FPS, lowering = (n - 1 - peak) / FPS;
+  const acc = gradient(gradient(s, 1 / FPS), 1 / FPS);
+  return {
+    peak,
+    'Maximum angle': [s[peak], '°'], 'Minimum angle': [Math.min(...s), '°'],
+    'Total duration': [(n - 1) / FPS, ' s'], 'Raising duration': [raising, ' s'],
+    'Lowering duration': [lowering, ' s'],
+    'Raising speed': [raising > 0 ? (s[peak] - s[0]) / raising : NaN, ' °/s'],
+    'Lowering speed': [lowering > 0 ? (s[peak] - s[n - 1]) / lowering : NaN, ' °/s'],
+    'Mean abs. acceleration': [acc.reduce((t, v) => t + Math.abs(v), 0) / n, ' °/s²'],
+  };
+}
+const NAMES = ['Maximum angle', 'Minimum angle', 'Total duration', 'Raising duration',
+               'Lowering duration', 'Raising speed', 'Lowering speed', 'Mean abs. acceleration'];
+const fmt = ([v, unit]) => isFinite(v) ? v.toFixed(2) + unit : '–';
+
+/* ----------------------------------------------------------------- 3D viewer */
+class Viewer {
+  constructor(stage, accent) {
+    this.stage = stage; this.accent = accent; this.theta = 15; this.dirty = true;
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    if (!this.renderer.getContext()) throw new Error('WebGL context unavailable');
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    stage.prepend(this.renderer.domElement);
+    this.overlay = document.createElement('canvas'); this.overlay.className = 'overlay';
+    this.renderer.domElement.after(this.overlay);
+
+    this.scene = new THREE.Scene(); this.scene.background = new THREE.Color(0x0a1426);
+    this.scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x0b1426, 1.15));
+    const key = new THREE.DirectionalLight(0xffffff, 2.1); key.position.set(-2, 3, 4); this.scene.add(key);
+    const rim = new THREE.DirectionalLight(0x9fc5ff, 1.0); rim.position.set(2, 2.5, -3); this.scene.add(rim);
+    const grid = new THREE.GridHelper(4, 16, 0x22355a, 0x15223c); this.scene.add(grid);
+
+    this.viewHeight = 2.0; this.target = new THREE.Vector3(0, 0.9, 0);
+    this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 50);
+    this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    this.controls.enablePan = false; this.controls.enableDamping = true;
+    this.controls.minZoom = 0.7; this.controls.maxZoom = 3.5;
+    this.controls.minPolarAngle = Math.PI * 0.22; this.controls.maxPolarAngle = Math.PI * 0.62;
+    this.controls.addEventListener('change', () => { this.dirty = true; });
+    this.frontView();
+    new ResizeObserver(() => this.resize()).observe(stage);
+    this.resize();
+  }
+
+  async load(buffer) {
+    const gltf = await new Promise((resolve, reject) =>
+        new GLTFLoader().parse(buffer.slice(0), '', resolve, reject));
+    this.bones = {}; this.meshes = [];
+    gltf.scene.traverse(object => {
+      if (object.isBone) this.bones[object.name] = object;
+      if (object.isSkinnedMesh) {
+        object.frustumCulled = false;      // bounds do not follow the posed arm
+        const named = object.material && object.material.name;
+        if (!named) object.material = new THREE.MeshStandardMaterial({ color: 0x9aa5b8 });
+        object.material.roughness = 0.75; object.material.metalness = 0;
+        this.meshes.push(object);
+      }
+    });
+    for (const name of ['clavicle_r', 'upperarm_r', 'lowerarm_r', 'thigh_r',
+                        'clavicle_l', 'upperarm_l', 'lowerarm_l', 'thigh_l']) {
+      if (!this.bones[name]) throw new Error('Model is missing the bone "' + name + '"');
+    }
+    this.scene.add(gltf.scene); this.scene.updateMatrixWorld(true);
+    this.rest = {}; for (const name in this.bones) this.rest[name] = this.bones[name].quaternion.clone();
+    this.raise = { r: this.raiseSign('r'), l: this.raiseSign('l') };
+    // The model is exported in an A-pose (about 50°). Put the left arm at rest
+    // once, then pose the right arm.
+    this.poseArm('l', 15, 0);
+    this.setAngle(this.theta);
+  }
+
+  world(name) { return this.bones[name].getWorldPosition(new THREE.Vector3()); }
+
+  // The project's definition, seen exactly from the front: the angle between
+  // shoulder→elbow and shoulder→hip using only left-right (x) and up (y).
+  frontAngle(side = 'r') {
+    const S = this.world('upperarm_' + side), E = this.world('lowerarm_' + side), H = this.world('thigh_' + side);
+    const ax = E.x - S.x, ay = E.y - S.y, rx = H.x - S.x, ry = H.y - S.y;
+    const cos = (ax * rx + ay * ry) / (Math.hypot(ax, ay) * Math.hypot(rx, ry));
+    return Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI;
+  }
+
+  // Rotate a bone about the WORLD front-back axis through its own head.
+  // Bone-local axes are not anatomical, so local Euler angles are not used.
+  rotateFrontal(name, degrees) {
+    const bone = this.bones[name];
+    const turn = new THREE.Quaternion().setFromAxisAngle(Viewer.FRONT, degrees * Math.PI / 180);
+    const parent = bone.parent.getWorldQuaternion(new THREE.Quaternion());
+    const world = bone.getWorldQuaternion(new THREE.Quaternion());
+    bone.quaternion.copy(parent.invert().multiply(turn).multiply(world));
+    bone.updateWorldMatrix(false, true);
+  }
+
+  raiseSign(side) {
+    const before = this.frontAngle(side);
+    this.rotateFrontal('upperarm_' + side, 1);
+    const sign = this.frontAngle(side) > before ? 1 : -1;
+    this.bones['upperarm_' + side].quaternion.copy(this.rest['upperarm_' + side]);
+    this.bones['upperarm_' + side].updateWorldMatrix(false, true);
+    return sign;
+  }
+
+  poseArm(side, theta, clavicle) {
+    const c = this.bones['clavicle_' + side], u = this.bones['upperarm_' + side];
+    c.quaternion.copy(this.rest['clavicle_' + side]); u.quaternion.copy(this.rest['upperarm_' + side]);
+    c.updateWorldMatrix(true, true);
+    if (clavicle) this.rotateFrontal('clavicle_' + side, this.raise[side] * clavicle);
+    // Solve the upper arm so the front-view angle equals theta exactly.
+    this.rotateFrontal('upperarm_' + side, this.raise[side] * (theta - this.frontAngle(side)));
+  }
+
+  // Eased one-fifth clavicle share: 0° at 25°, 24° at 150°, no kink.
+  static clavicle(theta) { return 24 * smoothstep((theta - 25) / 125); }
+
+  setAngle(theta) {
+    this.theta = Math.max(MIN, Math.min(MAX, theta));
+    if (this.bones) this.poseArm('r', this.theta, Viewer.clavicle(this.theta));
+    this.dirty = true;
+  }
+
+  frontView() {
+    this.camera.position.set(0, this.target.y, 6); this.camera.zoom = 1;
+    this.controls.target.copy(this.target); this.camera.updateProjectionMatrix();
+    this.controls.update(); this.dirty = true;
+  }
+
+  resize() {
+    const w = Math.max(1, this.stage.clientWidth), h = Math.max(1, this.stage.clientHeight);
+    this.renderer.setSize(w, h, false);
+    const half = this.viewHeight / 2, aspect = w / h;
+    Object.assign(this.camera, { left: -half * aspect, right: half * aspect, top: half, bottom: -half });
+    this.camera.updateProjectionMatrix();
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    this.overlay.width = Math.round(w * ratio); this.overlay.height = Math.round(h * ratio);
+    this.size = [w, h, ratio]; this.dirty = true;
+  }
+
+  screen(name) {
+    const p = this.world(name).project(this.camera), [w, h] = this.size;
+    return [(p.x + 1) / 2 * w, (1 - p.y) / 2 * h];
+  }
+
+  // Projected 2D angle as seen by the current camera, computed from screen
+  // positions exactly as the pipeline computes it from image landmarks.
+  projectedAngle() {
+    const S = this.screen('upperarm_r'), E = this.screen('lowerarm_r'), H = this.screen('thigh_r');
+    const a = [E[0] - S[0], E[1] - S[1]], r = [H[0] - S[0], H[1] - S[1]];
+    const cos = (a[0] * r[0] + a[1] * r[1]) / (Math.hypot(...a) * Math.hypot(...r));
+    return Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI;
+  }
+
+  yaw() { return this.controls.getAzimuthalAngle() * 180 / Math.PI; }
+
+  drawOverlay() {
+    const [w, h, ratio] = this.size, ctx = this.overlay.getContext('2d');
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.clearRect(0, 0, w, h);
+    if (!this.bones) return;
+    const S = this.screen('upperarm_r'), E = this.screen('lowerarm_r'), H = this.screen('thigh_r');
+    ctx.lineCap = 'round'; ctx.strokeStyle = this.accent;
+    ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(...S); ctx.lineTo(...E); ctx.stroke();
+    ctx.lineWidth = 3; ctx.setLineDash([7, 6]);
+    ctx.beginPath(); ctx.moveTo(...S); ctx.lineTo(...H); ctx.stroke(); ctx.setLineDash([]);
+    const a1 = Math.atan2(H[1] - S[1], H[0] - S[0]), a2 = Math.atan2(E[1] - S[1], E[0] - S[0]);
+    let delta = a2 - a1; while (delta > Math.PI) delta -= 2 * Math.PI; while (delta < -Math.PI) delta += 2 * Math.PI;
+    const radius = Math.min(40, Math.hypot(E[0] - S[0], E[1] - S[1]) * 0.55);
+    ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S[0], S[1], radius, a1, a2, delta < 0); ctx.stroke();
+    const dot = (p, label, dx, dy) => {
+      ctx.fillStyle = '#081120'; ctx.beginPath(); ctx.arc(p[0], p[1], 8, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = this.accent; ctx.beginPath(); ctx.arc(p[0], p[1], 5.5, 0, 6.2832); ctx.fill();
+      ctx.font = '12px system-ui, sans-serif'; ctx.textAlign = dx < 0 ? 'right' : 'left';
+      const width = ctx.measureText(label).width, x = p[0] + dx, y = p[1] + dy;
+      ctx.fillStyle = 'rgba(8,17,32,.72)';
+      ctx.fillRect(dx < 0 ? x - width - 4 : x - 4, y - 12, width + 8, 17);
+      ctx.fillStyle = '#e6ebf5'; ctx.fillText(label, x, y);
+    };
+    const mid = a1 + delta / 2, text = this.projectedAngle().toFixed(0) + '°';
+    ctx.font = '700 17px system-ui, sans-serif'; ctx.textAlign = 'center';
+    let tx = S[0] + Math.cos(mid) * (radius + 26), ty = S[1] + Math.sin(mid) * (radius + 26) + 6;
+    if (Math.abs(delta) < 0.7) {
+      // Small angle: the two lines nearly coincide, so put the number beside
+      // the arm, on the side away from the reference line.
+      const side = delta < 0 ? 1 : -1, nx = -Math.sin(a2) * side, ny = Math.cos(a2) * side;
+      tx = (S[0] + E[0]) / 2 + nx * 34; ty = (S[1] + E[1]) / 2 + ny * 34 + 6;
+    }
+    const tw = ctx.measureText(text).width;
+    ctx.fillStyle = 'rgba(8,17,32,.8)'; ctx.fillRect(tx - tw / 2 - 6, ty - 17, tw + 12, 23);
+    ctx.fillStyle = '#e6ebf5'; ctx.fillText(text, tx, ty);
+    // Landmarks are drawn last so a label can never hide one.
+    dot(S, 'Shoulder', 14, -12); dot(E, 'Elbow', -14, -12); dot(H, 'Hip', 14, 5);
+  }
+
+  frame() {
+    if (this.stage.clientWidth === 0) return false;      // hidden tab
+    if (this.controls.update()) this.dirty = true;
+    if (!this.dirty) return false;
+    this.renderer.render(this.scene, this.camera); this.drawOverlay(); this.dirty = false;
+    return true;
+  }
+}
+
+/* ------------------------------------------------------------------- chart */
+function fit(canvas) {
+  const ratio = window.devicePixelRatio || 1, box = canvas.getBoundingClientRect();
+  canvas.width = Math.max(1, Math.round(box.width * ratio));
+  canvas.height = Math.max(1, Math.round(box.height * ratio));
+  const ctx = canvas.getContext('2d'); ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  return [ctx, box.width, box.height];
+}
+function drawChart(canvas, series, time, peakTime) {
+  const [ctx, w, h] = fit(canvas);
+  if (w < 5) return;
+  const PAD = { l: 42, r: 14, t: 22, b: 28 }, pw = w - PAD.l - PAD.r, ph = h - PAD.t - PAD.b;
+  const T = Math.max(...series.map(s => (s.values.length - 1) / FPS));
+  const X = t => PAD.l + t / T * pw, Y = v => PAD.t + (1 - v / 160) * ph;
+  ctx.clearRect(0, 0, w, h); ctx.font = '11px system-ui, sans-serif';
+  if (peakTime != null) {
+    ctx.fillStyle = 'rgba(96,165,250,0.07)'; ctx.fillRect(X(0), PAD.t, X(peakTime) - X(0), ph);
+    ctx.fillStyle = '#8fa0bd'; ctx.textAlign = 'center';
+    ctx.fillText('RAISING', (X(0) + X(peakTime)) / 2, PAD.t - 7);
+    ctx.fillText('LOWERING', (X(peakTime) + X(T)) / 2, PAD.t - 7);
+    ctx.strokeStyle = '#8fa0bd'; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(X(peakTime), PAD.t); ctx.lineTo(X(peakTime), PAD.t + ph); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  ctx.strokeStyle = '#15223c'; ctx.lineWidth = 1; ctx.textAlign = 'right'; ctx.fillStyle = '#8fa0bd';
+  for (let v = 0; v <= 160; v += 40) {
+    ctx.beginPath(); ctx.moveTo(PAD.l, Y(v)); ctx.lineTo(w - PAD.r, Y(v)); ctx.stroke();
+    ctx.fillText(v + '°', PAD.l - 6, Y(v) + 4);
+  }
+  ctx.textAlign = 'center';
+  for (let s = 0; s <= T + 1e-6; s += 1) ctx.fillText(s + ' s', X(s), h - 8);
+  series.forEach((s, index) => {
+    ctx.strokeStyle = s.color; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.beginPath();
+    s.values.forEach((v, k) => k ? ctx.lineTo(X(k / FPS), Y(v)) : ctx.moveTo(X(0), Y(v)));
+    ctx.stroke();
+    if (s.name) {
+      ctx.textAlign = 'left'; ctx.fillStyle = s.color; ctx.fillRect(PAD.l + 8 + index * 108, PAD.t + 8, 14, 2);
+      ctx.fillStyle = '#8fa0bd'; ctx.fillText(s.name, PAD.l + 27 + index * 108, PAD.t + 13);
+    }
+    if (time != null) {
+      const t = Math.min(time, (s.values.length - 1) / FPS), v = s.at(t);
+      ctx.fillStyle = '#0e1a30'; ctx.beginPath(); ctx.arc(X(t), Y(v), 7, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = s.color; ctx.beginPath(); ctx.arc(X(t), Y(v), 5, 0, 6.2832); ctx.fill();
+    }
+  });
+  if (time != null) {
+    ctx.strokeStyle = 'rgba(45,212,191,.75)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(X(Math.min(time, T)), PAD.t); ctx.lineTo(X(Math.min(time, T)), PAD.t + ph); ctx.stroke();
+  }
+}
+
+/* ------------------------------------------------------------- application */
+if (THREE) {
+  try {
+    Viewer.FRONT = new THREE.Vector3(0, 0, 1);
+    const $ = id => document.getElementById(id);
+    const main = new Viewer($('stage1'), ARM);
+    const viewA = new Viewer($('stageA'), COLOR_A), viewB = new Viewer($('stageB'), COLOR_B);
+    await Promise.all([main.load(modelBuffer), viewA.load(modelBuffer), viewB.load(modelBuffer)]);
+
+    /* ---- tab 1 state: one pattern drives the model, the graph and the features */
+    const one = { kind: 'smooth', values: [], feats: null, time: 0, playing: false, manual: true };
+    function loadPattern() {
+      one.values = sample(one.kind); one.feats = features(one.values);
+      $('feat1').innerHTML = '<tr><th>Feature</th><th class="v">Simulated value</th></tr>'
+          + NAMES.map(n => `<tr><td>${n}</td><td class="v">${fmt(one.feats[n])}</td></tr>`).join('');
+      $('note1').textContent = one.kind === 'irregular'
+          ? 'With a hold at the top there is no single highest point: the first frame of the highest smoothed angle is taken as the boundary, so the hold counts as lowering. Hypothetical values, not measurements.'
+          : 'Calculated from the simulated movement with the same definitions the pipeline applies to recorded repetitions. Hypothetical values, not measurements.';
+    }
+    function renderOne() {
+      const end = (one.values.length - 1) / FPS, index = Math.min(one.values.length - 1, Math.round(one.time * FPS));
+      if (!one.manual) { main.setAngle(angleAt(one.kind, Math.min(one.time, end))); $('manual').value = Math.round(main.theta); }
+      $('theta').textContent = main.theta.toFixed(1) + '°';
+      let label = 'Manual position';
+      if (!one.manual) {
+        const peak = one.feats.peak;
+        label = index === 0 ? 'Starting position' : index < peak ? 'Raising'
+              : main.theta >= one.feats['Maximum angle'][0] - 0.5 ? 'Maximum elevation'
+              : index >= one.values.length - 1 ? 'Back at the start' : 'Lowering';
+      }
+      $('phase').textContent = label;
+      drawChart($('chart1'), [{ values: one.values, color: ARM, at: t => angleAt(one.kind, t) }],
+                one.manual ? null : Math.min(one.time, end), one.feats.peak / FPS);
+    }
+    function readouts() {
+      $('proj').textContent = main.projectedAngle().toFixed(1) + '°';
+      const yaw = main.yaw(); $('yaw').textContent = (Math.abs(yaw) < 0.05 ? 0 : yaw).toFixed(0) + '°';
+    }
+    const syncPlay = () => { $('play').textContent = one.playing ? '❚❚ Pause' : '▶ Play'; };
+    function manual(angle) { one.playing = false; one.manual = true; main.setAngle(angle); $('manual').value = Math.round(main.theta); syncPlay(); renderOne(); }
+
+    for (const value of [10, 15, 20, 25, 60, 90, 120, 150]) {
+      const button = document.createElement('button'); button.className = 'b'; button.textContent = value + '°';
+      button.onclick = () => manual(value); $('presets').appendChild(button);
+    }
+    $('manual').oninput = event => manual(+event.target.value);
+    $('play').onclick = () => {
+      if (!one.playing) {
+        if (one.manual || one.time >= (one.values.length - 1) / FPS) one.time = 0;
+        one.manual = false; one.playing = true;
+      } else one.playing = false;
+      syncPlay(); renderOne();
+    };
+    $('reset').onclick = () => { one.playing = false; one.manual = false; one.time = 0; syncPlay(); renderOne(); main.frontView(); };
+    $('front').onclick = () => main.frontView();
+    document.querySelectorAll('input[name=pat]').forEach(radio => radio.onchange = () => {
+      one.kind = radio.value; one.time = 0; one.manual = false; one.playing = false;
+      loadPattern(); syncPlay(); renderOne();
+    });
+
+    /* ---- tab 2 state */
+    const two = { time: 0, playing: false, A: null, B: null };
+    function loadTwo() {
+      for (const key of ['A', 'B']) {
+        const kind = $('pat' + key).value, values = sample(kind);
+        two[key] = { kind, values, feats: features(values) };
+      }
+      $('feat2').innerHTML = '<tr><th>Feature</th><th class="v">A</th><th class="v">B</th></tr>'
+          + NAMES.map(n => `<tr><td>${n}</td><td class="v">${fmt(two.A.feats[n])}</td><td class="v">${fmt(two.B.feats[n])}</td></tr>`).join('');
+    }
+    function renderTwo() {
+      viewA.setAngle(angleAt(two.A.kind, two.time)); viewB.setAngle(angleAt(two.B.kind, two.time));
+      drawChart($('chart2'), [
+        { values: two.A.values, color: COLOR_A, name: 'Movement A', at: t => angleAt(two.A.kind, t) },
+        { values: two.B.values, color: COLOR_B, name: 'Movement B', at: t => angleAt(two.B.kind, t) }], two.time, null);
+    }
+    const syncPlay2 = () => { $('play2').textContent = two.playing ? '❚❚ Pause' : '▶ Play both'; };
+    const endTwo = () => (Math.max(two.A.values.length, two.B.values.length) - 1) / FPS;
+    for (const id of ['patA', 'patB']) $(id).onchange = () => { two.time = 0; two.playing = false; loadTwo(); syncPlay2(); renderTwo(); };
+    $('play2').onclick = () => { if (!two.playing && two.time >= endTwo() - 0.02) two.time = 0; two.playing = !two.playing; syncPlay2(); };
+    $('reset2').onclick = () => { two.playing = false; two.time = 0; syncPlay2(); renderTwo(); viewA.frontView(); viewB.frontView(); };
+
+    document.querySelectorAll('.tab').forEach(tab => tab.onclick = () => {
+      document.querySelectorAll('.tab').forEach(other => other.classList.toggle('on', other === tab));
+      $('one').style.display = tab.dataset.tab === 'one' ? '' : 'none';
+      $('two').style.display = tab.dataset.tab === 'two' ? '' : 'none';
+      for (const viewer of [main, viewA, viewB]) viewer.resize();
+      renderOne(); renderTwo();
+    });
+
+    /* ---- animation loop: time advances once, everything else reads from it */
+    let last = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      if (one.playing) {
+        one.time += dt * +$('speed').value;
+        const end = (one.values.length - 1) / FPS;
+        if (one.time >= end) { one.time = end; one.playing = false; syncPlay(); }
+        renderOne();
+      }
+      if (two.playing) {
+        two.time += dt;
+        if (two.time >= endTwo()) { two.time = endTwo(); two.playing = false; syncPlay2(); }
+        renderTwo();
+      }
+      if (main.frame()) readouts();
+      viewA.frame(); viewB.frame();
+      requestAnimationFrame(tick);
+    }
+    loadPattern(); loadTwo(); one.manual = false; renderOne(); renderTwo();
+    window.addEventListener('resize', () => { renderOne(); renderTwo(); });
+    requestAnimationFrame(tick);
+
+    Object.assign(status, {
+      ok: true, bones: Object.keys(main.bones).length, meshes: main.meshes.map(m => m.name),
+      main, viewA, viewB, one, two, Viewer, angleAt, sample, features, manual, renderOne, PATTERNS,
+    });
+  } catch (error) {
+    fail('The 3D model could not be displayed', String(error));
+  }
+}
+</script>

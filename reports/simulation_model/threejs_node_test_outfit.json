@@ -1,0 +1,179 @@
+{
+ "three_revision": "187",
+ "file": "../../app/assets/simulation_human_outfit.glb",
+ "skinned_meshes": [
+  {
+   "name": "Humancortu_jeans_shorts",
+   "vertices": 290,
+   "bones": 53,
+   "material": "cortu_jeans_shorts"
+  },
+  {
+   "name": "Humantoigo_basic_tucked_t-shirt",
+   "vertices": 1553,
+   "bones": 53,
+   "material": "toigo_basic_tucked_t-shirt"
+  },
+  {
+   "name": "SimulationHuman",
+   "vertices": 14506,
+   "bones": 53,
+   "material": "Body"
+  }
+ ],
+ "bone_count": 53,
+ "right_arm_chain": [
+  {
+   "name": "clavicle_r",
+   "found": true,
+   "parent": "spine_03"
+  },
+  {
+   "name": "upperarm_r",
+   "found": true,
+   "parent": "clavicle_r"
+  },
+  {
+   "name": "lowerarm_r",
+   "found": true,
+   "parent": "upperarm_r"
+  },
+  {
+   "name": "hand_r",
+   "found": true,
+   "parent": "lowerarm_r"
+  }
+ ],
+ "bounding_box": {
+  "min": [
+   -0.526,
+   0,
+   -0.098
+  ],
+  "max": [
+   0.526,
+   1.659,
+   0.334
+  ]
+ },
+ "axes": {
+  "up": "+Y",
+  "right_shoulder_world": [
+   -0.17,
+   1.32,
+   0.019
+  ],
+  "left_shoulder_world": [
+   0.17,
+   1.32,
+   0.019
+  ],
+  "nose_side_hint_head_z": 0.044,
+  "toe_z": 0.139
+ },
+ "bind_pose": {
+  "projected_front": 50.3291,
+  "angle_3d": 50.3597
+ },
+ "raise_sign_about_world_Z": -1,
+ "front_view": [
+  {
+   "commanded": 0,
+   "projected_front": 0.000002,
+   "abs_error_deg": 0.00000241,
+   "angle_3d_between_vectors": 1.965,
+   "other_bones_max_matrix_change": 0
+  },
+  {
+   "commanded": 30,
+   "projected_front": 29.999999,
+   "abs_error_deg": 5.9e-7,
+   "angle_3d_between_vectors": 30.06,
+   "other_bones_max_matrix_change": 0
+  },
+  {
+   "commanded": 60,
+   "projected_front": 60,
+   "abs_error_deg": 2.96e-8,
+   "angle_3d_between_vectors": 60.023,
+   "other_bones_max_matrix_change": 0
+  },
+  {
+   "commanded": 90,
+   "projected_front": 89.999999,
+   "abs_error_deg": 0.00000132,
+   "angle_3d_between_vectors": 90.006,
+   "other_bones_max_matrix_change": 0
+  },
+  {
+   "commanded": 120,
+   "projected_front": 119.999997,
+   "abs_error_deg": 0.00000318,
+   "angle_3d_between_vectors": 119.991,
+   "other_bones_max_matrix_change": 0
+  },
+  {
+   "commanded": 150,
+   "projected_front": 149.999996,
+   "abs_error_deg": 0.00000374,
+   "angle_3d_between_vectors": 149.963,
+   "other_bones_max_matrix_change": 0
+  }
+ ],
+ "yaw_sweep": [
+  {
+   "commanded": 0,
+   "yaw_0": 0,
+   "yaw_15": 0.5,
+   "yaw_30": 0.98,
+   "yaw_45": 1.39,
+   "yaw_60": 1.71
+  },
+  {
+   "commanded": 30,
+   "yaw_0": 30,
+   "yaw_15": 29.55,
+   "yaw_30": 27.18,
+   "yaw_45": 22.98,
+   "yaw_60": 17.12
+  },
+  {
+   "commanded": 60,
+   "yaw_0": 60,
+   "yaw_15": 59.23,
+   "yaw_30": 55.75,
+   "yaw_45": 49.02,
+   "yaw_60": 38.13
+  },
+  {
+   "commanded": 90,
+   "yaw_0": 90,
+   "yaw_15": 89.88,
+   "yaw_30": 88.46,
+   "yaw_45": 85.34,
+   "yaw_60": 79.16
+  },
+  {
+   "commanded": 120,
+   "yaw_0": 120,
+   "yaw_15": 120.83,
+   "yaw_30": 122.65,
+   "yaw_45": 126.28,
+   "yaw_60": 133.81
+  },
+  {
+   "commanded": 150,
+   "yaw_0": 150,
+   "yaw_15": 151.09,
+   "yaw_30": 153.61,
+   "yaw_45": 157.79,
+   "yaw_60": 163.94
+  }
+ ],
+ "clavicle_control": {
+  "rotated_deg": 12,
+  "shoulder_joint_shift_m": 0.0311,
+  "shoulder_moved_up": true,
+  "left_shoulder_unchanged": true
+ }
+}

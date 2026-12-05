@@ -1,0 +1,3 @@
+three.js 0.187.0 (r187), MIT licence.
+Source: https://registry.npmjs.org/three/-/three-0.187.0.tgz
+Only the files needed by the Visual Simulation page are included, unmodified.

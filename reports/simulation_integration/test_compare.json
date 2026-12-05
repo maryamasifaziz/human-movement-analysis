@@ -1,0 +1,16 @@
+{
+ "time": 1.433,
+ "A": {
+  "kind": "smooth",
+  "theta": 100.53718419328992,
+  "expected": 100.53718419328992,
+  "front": 100.53718
+ },
+ "B": {
+  "kind": "fast",
+  "theta": 113.91697560633565,
+  "expected": 113.91697560633565,
+  "front": 113.91697
+ },
+ "table": "FEATURE\tA\tB | Maximum angle\t119.86\u00b0\t119.84\u00b0 | Minimum angle\t15.12\u00b0\t15.06\u00b0 | Total duration\t4.00 s\t3.80 s | Raising duration\t2.00 s\t1.03 s | Lowering duration\t2.00 s\t2.77 s | Raising speed\t52.37 \u00b0/s\t100.99 \u00b0/s | Lowering speed\t52.37 \u00b0/s\t37.87 \u00b0/s | Mean abs. acceleration\t79.69 \u00b0/s\u00b2\t111.19 \u00b0/s\u00b2"
+}
